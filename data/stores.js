@@ -34,10 +34,10 @@ window.STEWART_FARMS_STORES = [
     address: '30 Progress Drive',
     city: 'St. Stephen',
     province: 'NB',
-    postal: 'E3L 0C6',
+    postal: 'E3L 5Y9',
     lat: 45.1939,
     lng: -67.2776,
-    phone: '(506) 466-1234',
+    phone: '1-877-735-7834',
     hours: 'Mon–Sat 10am–8pm · Sun closed',
     website: 'https://stewartfarms.life',
     products: ['CBD Bath Bombs', 'THC Bath Bombs', 'Pain & Healing Balm', 'Bath Salts', 'CBD Oral Spray', 'Relief Stick', 'Topical Cream'],
@@ -51,19 +51,12 @@ window.STEWART_FARMS_STORES = [
     type: 'online',
     city: 'Toronto', province: 'ON',
     lat: 43.6532, lng: -79.3832,
-    website: 'https://ocs.ca/collections/stewart-farms',
+    website: 'https://ocs.ca',
     products: ['CBD Bath Bombs', 'CBD Oral Spray', 'Pain & Healing Balm'],
   },
-  {
-    id: 'online-ab',
-    name: 'Alberta Cannabis (AGLC)',
-    retailer: 'Provincial online store',
-    type: 'online',
-    city: 'Edmonton', province: 'AB',
-    lat: 53.5461, lng: -113.4938,
-    website: 'https://albertacannabis.org',
-    products: ['CBD Bath Bombs', 'CBD Oral Spray'],
-  },
+  // Note: Alberta's provincial online store (albertacannabis.org) stopped
+  // consumer sales in March 2022 — AGLC is wholesale-only now. Albertans buy
+  // from licensed private retailers, so AB has retail entries only.
   {
     id: 'online-bc',
     name: 'BC Cannabis Stores',
@@ -101,7 +94,7 @@ window.STEWART_FARMS_STORES = [
     type: 'online',
     city: 'Whitehorse', province: 'YT',
     lat: 60.7212, lng: -135.0568,
-    website: 'https://cannabisyukon.ca',
+    website: 'https://cannabisyukon.org',
     products: ['CBD Bath Bombs'],
   },
 

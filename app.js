@@ -73,8 +73,12 @@
   // list, search and filters all keep working without it.
   var hasMap = typeof L !== 'undefined'
   var map = null
+  // On touch devices, one-finger drag scrolls the page instead of panning the
+  // map (two-finger pan/zoom still works) so the map doesn't trap scrolling.
+  var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches
   if (hasMap) {
-    map = L.map('map', { scrollWheelZoom: false }).setView([54.5, -96], 4)
+    map = L.map('map', { scrollWheelZoom: false, dragging: !isTouch, tap: true }).setView([54.5, -96], 4)
+    if (isTouch) { map.touchZoom.enable() }
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19,
     }).addTo(map)
@@ -216,6 +220,11 @@
     } else {
       actions.innerHTML = '<a class="action-directions" href="' + directionsUrl(s) +
         '" target="_blank" rel="noopener">Directions</a>'
+      // Click-to-call, but only for verified numbers (555 numbers are placeholders).
+      if (s.phone && s.phone.indexOf('555') === -1) {
+        actions.innerHTML += '<a class="action-website" href="tel:' +
+          s.phone.replace(/[^\d+]/g, '') + '">Call</a>'
+      }
       if (s.website) {
         actions.innerHTML += '<a class="action-website" href="' + s.website +
           '" target="_blank" rel="noopener">Website</a>'
@@ -270,6 +279,11 @@
       }).addTo(map).bindPopup('You are here')
     }
     render()
+    // On small screens the results live below the hero — bring them into view.
+    if (window.matchMedia && window.matchMedia('(max-width: 900px)').matches) {
+      var locator = document.getElementById('locator')
+      if (locator) locator.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
     var nearest = visibleStores()[0]
     if (nearest) {
       if (hasMap) {
