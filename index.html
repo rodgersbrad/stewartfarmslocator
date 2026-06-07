@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Stewart Farms Near You · Store Locator</title>
+  <meta name="description" content="Find the nearest place to buy Stewart Farms craft-cannabis wellness products — bath bombs, balms, oral sprays — across Canada." />
+
+  <!-- Leaflet (OpenStreetMap, no API key required) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Stewart Farms home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c-4-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7.5-7 10Z"/>
+            <path d="M12 3v18M12 11c-2 0-3.5-1.2-4-3M12 9c2 0 3.5-1.2 4-3"/>
+          </svg>
+        </span>
+        <span class="brand-text">Stewart&nbsp;Farms</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#locator">Store Locator</a>
+        <a href="#products">Products</a>
+        <a href="https://stewartfarms.life" target="_blank" rel="noopener">Our Farm ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Rooted in wellness · St. Stephen, New Brunswick</p>
+        <h1>Find Stewart Farms near you</h1>
+        <p class="hero-sub">
+          Craft-cannabis bath bombs, balms and oral sprays — made on our farm,
+          stocked across Canada. Search your city or postal code to find the
+          closest place to pick them up.
+        </p>
+
+        <form class="search" id="search-form" role="search">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search-input" type="text" autocomplete="postal-code"
+                   placeholder="Enter a city or postal code (e.g. Toronto or E3L)" aria-label="City or postal code" />
+          </div>
+          <button class="btn btn-primary" type="submit">Search</button>
+          <button class="btn btn-ghost" type="button" id="locate-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+            Use my location
+          </button>
+        </form>
+        <p class="hero-hint" id="hero-hint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Locator -->
+    <section class="locator" id="locator">
+      <div class="wrap">
+        <div class="locator-toolbar">
+          <div class="filters">
+            <label class="select">
+              <span>Province</span>
+              <select id="filter-province">
+                <option value="">All provinces</option>
+                <option value="NB">New Brunswick</option>
+                <option value="ON">Ontario</option>
+                <option value="AB">Alberta</option>
+                <option value="BC">British Columbia</option>
+                <option value="MB">Manitoba</option>
+                <option value="NS">Nova Scotia</option>
+                <option value="YT">Yukon</option>
+              </select>
+            </label>
+            <label class="select">
+              <span>Product</span>
+              <select id="filter-product"><option value="">Any product</option></select>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="filter-online" checked />
+              <span>Include online stores</span>
+            </label>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="locator-grid">
+          <div class="results-pane">
+            <ul class="store-list" id="store-list"></ul>
+          </div>
+          <div class="map-pane">
+            <div id="map" role="application" aria-label="Map of stores carrying Stewart Farms"></div>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          Listings are a guide to help you find the brand. Stock rotates between
+          deliveries — please confirm Stewart Farms availability with the store or
+          your provincial cannabis retailer before visiting. Cannabis is for adults
+          19+ (18+ in AB &amp; QC). Please consume responsibly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+      <div class="wrap">
+        <h2>What you'll find on the shelf</h2>
+        <p class="section-sub">A self-care line of cannabinoid wellness products, made on our farm.</p>
+        <div class="product-grid">
+          <article class="product-card"><span class="product-emoji">🛁</span><h3>CBD &amp; THC Bath Bombs</h3><p>Slow-release soaks for an unwind-and-restore ritual.</p></article>
+          <article class="product-card"><span class="product-emoji">🌿</span><h3>Pain &amp; Healing Balm</h3><p>Targeted topical relief for hard-working hands and joints.</p></article>
+          <article class="product-card"><span class="product-emoji">💧</span><h3>CBD Oral Spray</h3><p>“Morning, Noon &amp; Night” measured-dose sprays.</p></article>
+          <article class="product-card"><span class="product-emoji">✨</span><h3>Bath Salts &amp; Relief Stick</h3><p>Mineral soaks and on-the-go relief in a glide-on stick.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <span class="brand-text footer-brand">Stewart Farms</span>
+        <p>Craft cannabis &amp; wellness, grown in St. Stephen, New Brunswick.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://stewartfarms.life" target="_blank" rel="noopener">stewartfarms.life</a>
+        <a href="#locator">Store locator</a>
+        <span class="age-badge">19+</span>
+      </div>
+    </div>
+    <p class="footer-fine wrap">Map data © OpenStreetMap contributors. Store list maintained for wayfinding; confirm stock before you go.</p>
+  </footer>
+
+  <!-- Card template -->
+  <template id="store-card-tpl">
+    <li class="store-card" tabindex="0">
+      <div class="store-card-head">
+        <span class="store-pin" aria-hidden="true"></span>
+        <div class="store-title">
+          <h3 class="store-name"></h3>
+          <p class="store-retailer"></p>
+        </div>
+        <span class="store-distance"></span>
+      </div>
+      <p class="store-address"></p>
+      <p class="store-hours"></p>
+      <ul class="store-products"></ul>
+      <div class="store-actions"></div>
+    </li>
+  </template>
+
+  <script src="data/stores.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
